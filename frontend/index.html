@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Blockchain Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="web3.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏛️ University Blockchain System</h1>
+                <p>Decentralized Voting with University Tokens</p>
+            </div>
+            <div class="wallet-section">
+                <button id="connectWallet" class="btn btn-primary">Connect Wallet</button>
+                <div id="walletInfo" class="wallet-info" style="display: none;">
+                    <span id="walletAddress"></span>
+                    <span id="walletBalance" class="balance"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-btn" data-tab="voting">Voting</button>
+            <button class="nav-btn" data-tab="tokens">Tokens</button>
+            <button class="nav-btn" data-tab="proposals">Create Proposal</button>
+        </nav>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>💰 Token Balance</h3>
+                    <div class="balance-display">
+                        <span id="dashboardBalance" class="balance-large">0 UTK</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>🗳️ Voting Power</h3>
+                    <div class="balance-display">
+                        <span id="votingPower" class="balance-large">0</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>📊 Active Proposals</h3>
+                    <div class="balance-display">
+                        <span id="activeProposals" class="balance-large">0</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>✅ Voted Proposals</h3>
+                    <div class="balance-display">
+                        <span id="votedProposals" class="balance-large">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h3>📈 Recent Activity</h3>
+                <div id="recentActivity" class="activity-list">
+                    <p class="no-activity">No recent activity</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voting Tab -->
+        <div id="voting" class="tab-content">
+            <div class="voting-header">
+                <h2>🗳️ Active Proposals</h2>
+                <button id="refreshProposals" class="btn btn-secondary">Refresh</button>
+            </div>
+            <div id="proposalsList" class="proposals-list">
+                <div class="loading">Loading proposals...</div>
+            </div>
+        </div>
+
+        <!-- Tokens Tab -->
+        <div id="tokens" class="tab-content">
+            <div class="tokens-section">
+                <h2>💰 Token Management</h2>
+
+                <div class="token-actions">
+                    <div class="action-card">
+                        <h3>Send Tokens</h3>
+                        <form id="sendTokensForm">
+                            <input type="text" id="recipientAddress" placeholder="Recipient Address" required>
+                            <input type="number" id="sendAmount" placeholder="Amount" step="0.01" required>
+                            <button type="submit" class="btn btn-primary">Send Tokens</button>
+                        </form>
+                    </div>
+
+                    <div class="action-card">
+                        <h3>Transaction History</h3>
+                        <div id="transactionHistory" class="transaction-list">
+                            <p class="no-activity">No transactions yet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Proposal Tab -->
+        <div id="proposals" class="tab-content">
+            <div class="proposal-form">
+                <h2>📋 Create New Proposal</h2>
+                <form id="createProposalForm">
+                    <div class="form-group">
+                        <label for="proposalTitle">Proposal Title</label>
+                        <input type="text" id="proposalTitle" placeholder="e.g., Should we have pizza for lunch?"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proposalDescription">Description</label>
+                        <textarea id="proposalDescription" placeholder="Describe your proposal in detail..." rows="4"
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Proposal</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p>Processing transaction...</p>
+        </div>
+
+        <!-- Notification -->
+        <div id="notification" class="notification" style="display: none;">
+            <span id="notificationText"></span>
+            <button id="closeNotification" class="close-btn">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js?v=4"></script>
+</body>
+
+</html>
